@@ -4,19 +4,24 @@
  */
 package computersystem2;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author mac
  */
-public class Storage {
+public abstract class  Storage {
      private String deviceName;
     private int totalCapacity;
     private int usedSpace;
+    private List<Program> programs;
 
     public Storage() {
         this.deviceName = "";
         this.totalCapacity = 0;
         this.usedSpace = 0;
+        this.programs=new ArrayList<>();
     }
 
     public Storage(String name, int totalCapacity) {
@@ -27,6 +32,7 @@ public class Storage {
             this.totalCapacity = 0;
         }
         this.usedSpace = 0;
+         this.programs=new ArrayList<>();
     }
 
     public String getName() {
@@ -76,7 +82,46 @@ public class Storage {
         this.usedSpace = this.usedSpace - size;
         return true;
     }
+    
+      public abstract void readData();
 
+      public abstract void writeData();
+      
+     
+public void storeProgram(Program program) throws Exception {
+    if (program.getSize() <= getFreeSpace()) {
+        programs.add(program);
+        this.usedSpace += program.getSize();
+    }
+}
+/*public void storeProgram(Program program) {
+    try {
+        if (program.getSize() <= getFreeSpace()) {
+            programs.add(program);
+            this.usedSpace += program.getSize();
+        }
+    } catch (NullPointerException ex) {
+        System.out.println("Null program: " + ex.getMessage());
+    } catch (Exception ex) {
+        System.out.println("Error: " + ex.getMessage());
+    }
+} */
+
+
+
+public Program getProgram(String name) {
+    for (Program p : programs) {
+        if (p.getName().equalsIgnoreCase(name)) {
+            return p;
+        }
+    }
+    return null;
+}
+
+public void listPrograms() {
+    System.out.println(programs);
+
+}
     public void displayStorageInfo() {
         System.out.println("Storage Type: " + this.deviceName);
         System.out.println("Total Capacity: " + this.totalCapacity);

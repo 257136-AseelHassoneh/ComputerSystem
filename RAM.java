@@ -4,6 +4,9 @@
  */
 package computersystem2;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author mac
@@ -11,6 +14,7 @@ package computersystem2;
 public class RAM {
     private int totalCapacity;
     private int usedMemory;
+    private List<Program> programs;
 
     public RAM() {
         this.totalCapacity = 0;
@@ -24,6 +28,7 @@ public class RAM {
             this.totalCapacity = 0;
         }
         this.usedMemory = 0;
+        this.programs=new ArrayList<>();
     }
 
     public int getTotalCapacity() {

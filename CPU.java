@@ -110,6 +110,8 @@ public class CPU {
         this.accumulator = 0;
         this.programCounter = 0;
     }
+       
+    
 
     public void displaySpecs() {
         System.out.println("CPU Model: " + this.model);
